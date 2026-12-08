@@ -2,7 +2,7 @@ diff --git a/src/ModsManager.cpp b/src/ModsManager.cpp
 index 0000000..0000000 100644
 --- a/src/ModsManager.cpp
 +++ b/src/ModsManager.cpp
-@@ -4,11 +4,11 @@
+@@ -5,9 +5,9 @@
  #include <iostream>
  
 -#ifdef WIN32
@@ -14,7 +14,7 @@ index 0000000..0000000 100644
  #include <unistd.h>
  #include <pwd.h>
  #endif
-@@ -17,6 +17,8 @@ int ModsManager::appliedIndex = 0;
+@@ -17,7 +17,9 @@ int ModsManager::appliedIndex = 0;
  std::filesystem::path ModsManager::platformDataDir(const char* progName)
  {
  #ifdef VITA_PORT
@@ -28,7 +28,7 @@ diff --git a/src/rms/RecordStore.cpp b/src/rms/RecordStore.cpp
 index 0000000..0000000 100644
 --- a/src/rms/RecordStore.cpp
 +++ b/src/rms/RecordStore.cpp
-@@ -8,10 +8,10 @@
+@@ -8,8 +8,8 @@
  #include <cstring>
  
 -#ifdef WIN32
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
  #include <unistd.h>
  #include <pwd.h>
  #endif
-@@ -115,6 +115,8 @@ void RecordStore::setRecordStoreDir([[maybe_unused]] const char* progName)
+@@ -115,7 +115,9 @@ void RecordStore::setRecordStoreDir([[maybe_unused]] const char* progName)
  {
  #ifdef VITA_PORT
      recordStoreDir = std::filesystem::path("ux0:data") / "GravityDefied" / "Saves";
