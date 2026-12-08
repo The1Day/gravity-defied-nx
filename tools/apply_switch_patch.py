@@ -4,42 +4,159 @@ def replace_once(path, old, new):
     file = Path("upstream") / path
     data = file.read_bytes()
     newline = b"\r\n" if b"\r\n" in data else b"\n"
-    old_bytes = old.replace("\n", newline.decode()).encode()
-    new_bytes = new.replace("\n", newline.decode()).encode()
-    count = data.count(old_bytes)
+    old = old.replace("\n", newline.decode()).encode()
+    new = new.replace("\n", newline.decode()).encode()
+    count = data.count(old)
     if count != 1:
         raise SystemExit(f"{path}: expected one match, found {count}")
-    file.write_bytes(data.replace(old_bytes, new_bytes, 1))
+    file.write_bytes(data.replace(old, new, 1))
 
-# Keep the existing Vita input implementation intact while sharing Micro state.
-replace_once(
-    "src/lcdui/CanvasImpl.cpp",
-    '#ifdef VITA_PORT\n#include "../Micro.h"\n#endif',
-    '#if defined(VITA_PORT) || defined(SWITCH_PORT)\n#include "../Micro.h"\n#endif',
-)
-replace_once(
-    "src/lcdui/CanvasImpl.cpp",
-    '#ifdef VITA_PORT\n    // SDL2 does not generate any joystick events unless a joystick is opened,\n    // and on the Vita every button/stick input arrives as joystick input.\n    SDL_JoystickEventState(SDL_ENABLE);\n    if (SDL_NumJoysticks() > 0) {\n        joystick = SDL_JoystickOpen(0);\n    }\n#endif',
-    '#ifdef VITA_PORT\n    // SDL2 does not generate any joystick events unless a joystick is opened,\n    // and on the Vita every button/stick input arrives as joystick input.\n    SDL_JoystickEventState(SDL_ENABLE);\n    if (SDL_NumJoysticks() > 0) {\n        joystick = SDL_JoystickOpen(0);\n    }\n#elif defined(SWITCH_PORT)\n    // Use SDL\'s standardized game-controller mapping for paired Joy-Cons and Pro Controllers.\n    SDL_GameControllerEventState(SDL_ENABLE);\n    if (SDL_NumJoysticks() > 0 && SDL_IsGameController(0)) {\n        gameController = SDL_GameControllerOpen(0);\n        if (!gameController) {\n            std::cerr << "Unable to open Switch controller: " << SDL_GetError() << std::endl;\n        }\n    }\n#endif',
-)
-replace_once(
-    "src/lcdui/CanvasImpl.cpp",
-    '#ifdef VITA_PORT\n    if (joystick) {\n        SDL_JoystickClose(joystick);\n        joystick = nullptr;\n    }\n#endif',
-    '#ifdef VITA_PORT\n    if (joystick) {\n        SDL_JoystickClose(joystick);\n        joystick = nullptr;\n    }\n#elif defined(SWITCH_PORT)\n    if (gameController) {\n        SDL_GameControllerClose(gameController);\n        gameController = nullptr;\n    }\n#endif',
-)
-replace_once(
-    "src/lcdui/CanvasImpl.cpp",
-    '#ifdef VITA_PORT\n        case SDL_JOYBUTTONDOWN:\n            handleVitaJoyButton(e.jbutton.button, true);\n            break;\n        case SDL_JOYBUTTONUP:\n            handleVitaJoyButton(e.jbutton.button, false);\n            break;\n        case SDL_JOYAXISMOTION:\n            handleVitaJoyAxis(e.jaxis.axis, e.jaxis.value);\n            break;\n#endif',
-    '#ifdef VITA_PORT\n        case SDL_JOYBUTTONDOWN:\n            handleVitaJoyButton(e.jbutton.button, true);\n            break;\n        case SDL_JOYBUTTONUP:\n            handleVitaJoyButton(e.jbutton.button, false);\n            break;\n        case SDL_JOYAXISMOTION:\n            handleVitaJoyAxis(e.jaxis.axis, e.jaxis.value);\n            break;\n#elif defined(SWITCH_PORT)\n        case SDL_CONTROLLERBUTTONDOWN:\n            handleSwitchControllerButton(static_cast<SDL_GameControllerButton>(e.cbutton.button), true);\n            break;\n        case SDL_CONTROLLERBUTTONUP:\n            handleSwitchControllerButton(static_cast<SDL_GameControllerButton>(e.cbutton.button), false);\n            break;\n        case SDL_CONTROLLERAXISMOTION:\n            handleSwitchControllerAxis(static_cast<SDL_GameControllerAxis>(e.caxis.axis), e.caxis.value);\n            break;\n        case SDL_CONTROLLERDEVICEADDED:\n            if (!gameController && SDL_IsGameController(e.cdevice.which)) {\n                gameController = SDL_GameControllerOpen(e.cdevice.which);\n            }\n            break;\n        case SDL_CONTROLLERDEVICEREMOVED:\n            if (gameController && SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(gameController)) == e.cdevice.which) {\n                SDL_GameControllerClose(gameController);\n                gameController = nullptr;\n            }\n            break;\n#endif',
-)
-insert_before = '#endif\n\nint CanvasImpl::convertKeyCharToKeyCode'
-switch_methods = '''#elif defined(SWITCH_PORT)
+replace_once("src/ModsManager.cpp",
+"""#ifdef WIN32
+#include <libgen.h>
+#include <cstring>
+#else
+#include <unistd.h>
+#include <pwd.h>
+#endif""",
+"""#if defined(WIN32)
+#include <libgen.h>
+#include <cstring>
+#elif !defined(SWITCH_PORT)
+#include <unistd.h>
+#include <pwd.h>
+#endif""")
+
+replace_once("src/ModsManager.cpp",
+'    return std::filesystem::path("ux0:data") / "GravityDefied";',
+'    return std::filesystem::path("ux0:data") / "GravityDefied";\n#elif defined(SWITCH_PORT)\n    return std::filesystem::path("sdmc:/switch/gravity-defied-nx");')
+
+replace_once("src/rms/RecordStore.cpp",
+"""#ifdef WIN32
+#include <libgen.h>
+#else
+#include <unistd.h>
+#include <pwd.h>
+#endif""",
+"""#if defined(WIN32)
+#include <libgen.h>
+#elif !defined(SWITCH_PORT)
+#include <unistd.h>
+#include <pwd.h>
+#endif""")
+
+replace_once("src/rms/RecordStore.cpp",
+'    recordStoreDir = std::filesystem::path("ux0:data") / "GravityDefied" / "Saves";',
+'    recordStoreDir = std::filesystem::path("ux0:data") / "GravityDefied" / "Saves";\n#elif defined(SWITCH_PORT)\n    recordStoreDir = std::filesystem::path("sdmc:/switch/gravity-defied-nx") / "Saves";')
+
+replace_once("src/lcdui/CanvasImpl.cpp",
+"""#ifdef VITA_PORT
+#include "../Micro.h"
+#endif""",
+"""#if defined(VITA_PORT) || defined(SWITCH_PORT)
+#include "../Micro.h"
+#endif""")
+
+replace_once("src/lcdui/CanvasImpl.cpp",
+"""#ifdef VITA_PORT
+    // SDL2 does not generate any joystick events unless a joystick is opened,
+    // and on the Vita every button/stick input arrives as joystick input.
+    SDL_JoystickEventState(SDL_ENABLE);
+    if (SDL_NumJoysticks() > 0) {
+        joystick = SDL_JoystickOpen(0);
+    }
+#endif""",
+"""#ifdef VITA_PORT
+    // SDL2 does not generate any joystick events unless a joystick is opened,
+    // and on the Vita every button/stick input arrives as joystick input.
+    SDL_JoystickEventState(SDL_ENABLE);
+    if (SDL_NumJoysticks() > 0) {
+        joystick = SDL_JoystickOpen(0);
+    }
+#elif defined(SWITCH_PORT)
+    // devkitPro's Switch SDL backend exposes Joy-Con HID input via SDL_Joystick.
+    // Stick directions are reported as virtual buttons by this backend.
+    SDL_JoystickEventState(SDL_ENABLE);
+    if (SDL_NumJoysticks() > 0) {
+        joystick = SDL_JoystickOpen(0);
+        if (joystick) {
+            std::cerr << "Opened Switch controller: " << SDL_JoystickName(joystick)
+                      << " (" << SDL_JoystickNumButtons(joystick) << " buttons)" << std::endl;
+        } else {
+            std::cerr << "Unable to open Switch controller: " << SDL_GetError() << std::endl;
+        }
+    }
+#endif""")
+
+replace_once("src/lcdui/CanvasImpl.cpp",
+"""#ifdef VITA_PORT
+    if (joystick) {
+        SDL_JoystickClose(joystick);
+        joystick = nullptr;
+    }
+#endif""",
+"""#ifdef VITA_PORT
+    if (joystick) {
+        SDL_JoystickClose(joystick);
+        joystick = nullptr;
+    }
+#elif defined(SWITCH_PORT)
+    if (joystick) {
+        SDL_JoystickClose(joystick);
+        joystick = nullptr;
+    }
+#endif""")
+
+replace_once("src/lcdui/CanvasImpl.cpp",
+"""#ifdef VITA_PORT
+        case SDL_JOYBUTTONDOWN:
+            handleVitaJoyButton(e.jbutton.button, true);
+            break;
+        case SDL_JOYBUTTONUP:
+            handleVitaJoyButton(e.jbutton.button, false);
+            break;
+        case SDL_JOYAXISMOTION:
+            handleVitaJoyAxis(e.jaxis.axis, e.jaxis.value);
+            break;
+#endif""",
+"""#ifdef VITA_PORT
+        case SDL_JOYBUTTONDOWN:
+            handleVitaJoyButton(e.jbutton.button, true);
+            break;
+        case SDL_JOYBUTTONUP:
+            handleVitaJoyButton(e.jbutton.button, false);
+            break;
+        case SDL_JOYAXISMOTION:
+            handleVitaJoyAxis(e.jaxis.axis, e.jaxis.value);
+            break;
+#elif defined(SWITCH_PORT)
+        case SDL_JOYBUTTONDOWN:
+            handleSwitchControllerButton(e.jbutton.button, true);
+            break;
+        case SDL_JOYBUTTONUP:
+            handleSwitchControllerButton(e.jbutton.button, false);
+            break;
+        case SDL_JOYDEVICEADDED:
+            if (!joystick) {
+                joystick = SDL_JoystickOpen(e.jdevice.which);
+            }
+            break;
+        case SDL_JOYDEVICEREMOVED:
+            if (joystick && SDL_JoystickInstanceID(joystick) == e.jdevice.which) {
+                SDL_JoystickClose(joystick);
+                joystick = nullptr;
+            }
+            break;
+#endif""")
+
+vita_end = """    }
+}
+#endif
+
+int CanvasImpl::convertKeyCharToKeyCode"""
+switch_methods = """#elif defined(SWITCH_PORT)
 void CanvasImpl::sendSwitchKey(int keyCode, bool pressed)
 {
-    if (keyCode == 0) {
-        return;
-    }
-
     if (pressed) {
         canvas->publicKeyPressed(keyCode);
     } else {
@@ -47,100 +164,83 @@ void CanvasImpl::sendSwitchKey(int keyCode, bool pressed)
     }
 }
 
-void CanvasImpl::handleSwitchControllerButton(SDL_GameControllerButton button, bool pressed)
+void CanvasImpl::handleSwitchControllerButton(unsigned button, bool pressed)
 {
+    // devkitPro SDL Switch button indices: A=0, B=1, X=2, Y=3,
+    // ZL=8, ZR=9, PLUS=10, D-pad=12..15, left-stick directions=16..19.
     switch (button) {
-    case SDL_CONTROLLER_BUTTON_A:
-        // A confirms menu items and accelerates during a race.
+    case 0: // A: confirm / accelerate
         sendSwitchKey(Micro::isInGameMenu ? Canvas::Keys::FIRE : Canvas::Keys::UP, pressed);
         break;
-    case SDL_CONTROLLER_BUTTON_B:
-    case SDL_CONTROLLER_BUTTON_START:
+    case 1: // B: back / pause
+    case 10: // PLUS: pause
         if (pressed) {
             canvas->pressedEsc();
         }
         break;
-    case SDL_CONTROLLER_BUTTON_X:
+    case 2: // X: brake
+    case 8: // ZL: brake
         if (!Micro::isInGameMenu) {
-            sendSwitchKey(Canvas::Keys::DOWN, pressed); // Brake
+            sendSwitchKey(Canvas::Keys::DOWN, pressed);
         }
         break;
-    case SDL_CONTROLLER_BUTTON_Y:
+    case 3: // Y: reverse
         if (!Micro::isInGameMenu) {
             sendSwitchKey(Canvas::Keys::REVERSE, pressed);
         }
         break;
-    case SDL_CONTROLLER_BUTTON_DPAD_UP:
+    case 9: // ZR: throttle
         sendSwitchKey(Canvas::Keys::UP, pressed);
         break;
-    case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
-        sendSwitchKey(Canvas::Keys::DOWN, pressed);
-        break;
-    case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
+    case 12: // D-pad left
+    case 16: // Left stick left
         sendSwitchKey(Canvas::Keys::LEFT, pressed);
         break;
-    case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
+    case 13: // D-pad up
+    case 17: // Left stick up
+        sendSwitchKey(Canvas::Keys::UP, pressed);
+        break;
+    case 14: // D-pad right
+    case 18: // Left stick right
         sendSwitchKey(Canvas::Keys::RIGHT, pressed);
         break;
+    case 15: // D-pad down
+    case 19: // Left stick down
+        sendSwitchKey(Canvas::Keys::DOWN, pressed);
+        break;
     default:
         break;
     }
-}
-
-void CanvasImpl::handleSwitchControllerAxis(SDL_GameControllerAxis axis, int value)
-{
-    constexpr int deadzone = 10000;
-    switch (axis) {
-    case SDL_CONTROLLER_AXIS_LEFTX: {
-        const bool left = value < -deadzone;
-        const bool right = value > deadzone;
-        if (left != stickLeft) {
-            stickLeft = left;
-            sendSwitchKey(Canvas::Keys::LEFT, left);
-        }
-        if (right != stickRight) {
-            stickRight = right;
-            sendSwitchKey(Canvas::Keys::RIGHT, right);
-        }
-        break;
-    }
-    case SDL_CONTROLLER_AXIS_TRIGGERLEFT: {
-        const bool pressed = value > deadzone;
-        if (pressed != triggerLeft) {
-            triggerLeft = pressed;
-            sendSwitchKey(Canvas::Keys::DOWN, pressed);
-        }
-        break;
-    }
-    case SDL_CONTROLLER_AXIS_TRIGGERRIGHT: {
-        const bool pressed = value > deadzone;
-        if (pressed != triggerRight) {
-            triggerRight = pressed;
-            sendSwitchKey(Canvas::Keys::UP, pressed);
-        }
-        break;
-    }
-    default:
-        break;
-    }
-}
-'''
-# Replace the Vita implementation's closing #endif with a Switch branch before it.
-vita_end = '''    }
 }
 #endif
 
-int CanvasImpl::convertKeyCharToKeyCode'''
-vita_replacement = '''    }
-}
-''' + switch_methods + '''#endif
+int CanvasImpl::convertKeyCharToKeyCode"""
+replace_once("src/lcdui/CanvasImpl.cpp", vita_end, switch_methods)
 
-int CanvasImpl::convertKeyCharToKeyCode'''
-replace_once("src/lcdui/CanvasImpl.cpp", vita_end, vita_replacement)
+replace_once("src/lcdui/CanvasImpl.h",
+"""#ifdef VITA_PORT
+    void handleVitaJoyButton(unsigned button, bool pressed);
+    void handleVitaJoyAxis(unsigned axis, int value);
+    void sendVitaKey(int keyCode, bool pressed);
+    SDL_Joystick* joystick = nullptr;
+    bool stickLeft = false;
+    bool stickRight = false;
+    bool stickUp = false;
+    bool stickDown = false;
+#endif""",
+"""#ifdef VITA_PORT
+    void handleVitaJoyButton(unsigned button, bool pressed);
+    void handleVitaJoyAxis(unsigned axis, int value);
+    void sendVitaKey(int keyCode, bool pressed);
+    SDL_Joystick* joystick = nullptr;
+    bool stickLeft = false;
+    bool stickRight = false;
+    bool stickUp = false;
+    bool stickDown = false;
+#elif defined(SWITCH_PORT)
+    void handleSwitchControllerButton(unsigned button, bool pressed);
+    void sendSwitchKey(int keyCode, bool pressed);
+    SDL_Joystick* joystick = nullptr;
+#endif""")
 
-replace_once(
-    "src/lcdui/CanvasImpl.h",
-    '#ifdef VITA_PORT\n    void handleVitaJoyButton(unsigned button, bool pressed);\n    void handleVitaJoyAxis(unsigned axis, int value);\n    void sendVitaKey(int keyCode, bool pressed);\n    SDL_Joystick* joystick = nullptr;\n    bool stickLeft = false;\n    bool stickRight = false;\n    bool stickUp = false;\n    bool stickDown = false;\n#endif',
-    '#ifdef VITA_PORT\n    void handleVitaJoyButton(unsigned button, bool pressed);\n    void handleVitaJoyAxis(unsigned axis, int value);\n    void sendVitaKey(int keyCode, bool pressed);\n    SDL_Joystick* joystick = nullptr;\n    bool stickLeft = false;\n    bool stickRight = false;\n    bool stickUp = false;\n    bool stickDown = false;\n#elif defined(SWITCH_PORT)\n    void handleSwitchControllerButton(SDL_GameControllerButton button, bool pressed);\n    void handleSwitchControllerAxis(SDL_GameControllerAxis axis, int value);\n    void sendSwitchKey(int keyCode, bool pressed);\n    SDL_GameController* gameController = nullptr;\n    bool stickLeft = false;\n    bool stickRight = false;\n    bool triggerLeft = false;\n    bool triggerRight = false;\n#endif',
-)
-print("Switch controller support patch applied.")
+print("Switch platform paths and Joy-Con input patch applied.")
