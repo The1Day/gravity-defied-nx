@@ -13,7 +13,7 @@ file(TO_CMAKE_PATH "$ENV{DEVKITPRO}" DEVKITPRO)
 # devkitPro ships SDL2 portlibs with pkg-config metadata (not CMake package configs).
 # Request static dependency closure because the Switch portlibs are static libraries.
 find_package(PkgConfig REQUIRED)
-set(PKG_CONFIG_ARGN --static)
+set(PKG_CONFIG_EXECUTABLE "${DEVKITPRO}/portlibs/switch/bin/aarch64-none-elf-pkg-config" CACHE FILEPATH "devkitPro Switch pkg-config wrapper")
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 pkg_check_modules(SDL2_TTF REQUIRED IMPORTED_TARGET SDL2_ttf)
 pkg_check_modules(SDL2_IMAGE REQUIRED IMPORTED_TARGET SDL2_image)
