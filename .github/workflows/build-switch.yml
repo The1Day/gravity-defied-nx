@@ -30,8 +30,44 @@ jobs:
           aarch64-none-elf-g++ --version
           aarch64-none-elf-pkg-config --modversion sdl2 SDL2_image SDL2_ttf
 
-      - name: Apply Switch platform patch
-        run: git -C upstream apply ../patches/0001-switch-save-path.patch
+      - name: Apply Switch platform changes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def replace_once(path, old, new):
+              file = Path("upstream") / path
+              data = file.read_bytes()
+              newline = b"\r\n" if b"\r\n" in data else b"\n"
+              old = old.replace("\n", newline.decode()).encode()
+              new = new.replace("\n", newline.decode()).encode()
+              count = data.count(old)
+              if count != 1:
+                  raise SystemExit(f"{path}: expected one match, found {count}")
+              file.write_bytes(data.replace(old, new, 1))
+
+          replace_once(
+              "src/ModsManager.cpp",
+              "#ifdef WIN32\n#include <libgen.h>\n#include <cstring>\n#else\n#include <unistd.h>\n#include <pwd.h>\n#endif",
+              "#if defined(WIN32)\n#include <libgen.h>\n#include <cstring>\n#elif !defined(SWITCH_PORT)\n#include <unistd.h>\n#include <pwd.h>\n#endif",
+          )
+          replace_once(
+              "src/ModsManager.cpp",
+              '    return std::filesystem::path("ux0:data") / "GravityDefied";',
+              '    return std::filesystem::path("ux0:data") / "GravityDefied";\n#elif defined(SWITCH_PORT)\n    return std::filesystem::path("sdmc:/switch/gravity-defied-nx");',
+          )
+          replace_once(
+              "src/rms/RecordStore.cpp",
+              "#ifdef WIN32\n#include <libgen.h>\n#else\n#include <unistd.h>\n#include <pwd.h>\n#endif",
+              "#if defined(WIN32)\n#include <libgen.h>\n#elif !defined(SWITCH_PORT)\n#include <unistd.h>\n#include <pwd.h>\n#endif",
+          )
+          replace_once(
+              "src/rms/RecordStore.cpp",
+              '    recordStoreDir = std::filesystem::path("ux0:data") / "GravityDefied" / "Saves";',
+              '    recordStoreDir = std::filesystem::path("ux0:data") / "GravityDefied" / "Saves";\n#elif defined(SWITCH_PORT)\n    recordStoreDir = std::filesystem::path("sdmc:/switch/gravity-defied-nx") / "Saves";',
+          )
+          print("Switch platform changes applied.")
+          PY
 
       - name: Configure
         run: |
