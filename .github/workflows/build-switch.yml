@@ -35,13 +35,10 @@ jobs:
 
       - name: Verify GPL change notices
         run: |
-          for source in \\
-            src/ModsManager.cpp \\
-            src/rms/RecordStore.cpp \\
-            src/lcdui/CanvasImpl.cpp \\
-            src/lcdui/CanvasImpl.h; do
-            grep -q "Modified by The1Day on 2026-12-08" "upstream/$source"
-          done
+          grep -q "Modified by The1Day on 2026-12-08" upstream/src/ModsManager.cpp
+          grep -q "Modified by The1Day on 2026-12-08" upstream/src/rms/RecordStore.cpp
+          grep -q "Modified by The1Day on 2026-12-08" upstream/src/lcdui/CanvasImpl.cpp
+          grep -q "Modified by The1Day on 2026-12-08" upstream/src/lcdui/CanvasImpl.h
 
       - name: Configure
         run: |
