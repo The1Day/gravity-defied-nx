@@ -1,0 +1,40 @@
+name: Switch NRO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-switch:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+    steps:
+      - name: Install Switch libraries
+        run: |
+          dkp-pacman -Sy --noconfirm
+          dkp-pacman -S --noconfirm --needed cmake ninja switch-dev switch-sdl2 switch-sdl2_image switch-sdl2_ttf
+
+      - name: Checkout source and upstream submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: |
+          aarch64-none-elf-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build NRO
+        run: cmake --build build --parallel
+
+      - name: Upload NRO
+        uses: actions/upload-artifact@v4
+        with:
+          name: gravity-defied-nx
+          path: build/gravity-defied-nx.nro
+          if-no-files-found: error
