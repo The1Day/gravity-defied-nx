@@ -10,9 +10,13 @@ if(NOT DEFINED ENV{DEVKITPRO})
 endif()
 file(TO_CMAKE_PATH "$ENV{DEVKITPRO}" DEVKITPRO)
 
-find_package(SDL2 REQUIRED CONFIG)
-find_package(SDL2_ttf REQUIRED CONFIG)
-find_package(SDL2_image REQUIRED CONFIG)
+# devkitPro ships SDL2 portlibs with pkg-config metadata (not CMake package configs).
+# Request static dependency closure because the Switch portlibs are static libraries.
+find_package(PkgConfig REQUIRED)
+set(PKG_CONFIG_ARGN --static)
+pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
+pkg_check_modules(SDL2_TTF REQUIRED IMPORTED_TARGET SDL2_ttf)
+pkg_check_modules(SDL2_IMAGE REQUIRED IMPORTED_TARGET SDL2_image)
 
 include(upstream/cmake/CMakeRC.cmake)
 
@@ -67,22 +71,21 @@ cmrc_add_resource_library(GravityDefiedAssets
 add_executable(GravityDefied ${GD_SOURCES})
 target_compile_features(GravityDefied PRIVATE cxx_std_17)
 target_compile_definitions(GravityDefied PRIVATE SWITCH_PORT __SWITCH__)
-target_compile_options(GravityDefied PRIVATE -Wall -Wextra -ffunction-sections -fdata-sections)
-target_include_directories(GravityDefied PRIVATE upstream/src)
+target_compile_options(GravityDefied PRIVATE -Wall -Wextra -fexceptions -ffunction-sections -fdata-sections)
+target_include_directories(GravityDefied PRIVATE
+    upstream/src
+    "${DEVKITPRO}/portlibs/switch/include"
+)
 target_link_options(GravityDefied PRIVATE
     "-specs=${DEVKITPRO}/libnx/switch.specs"
     "-Wl,--gc-sections"
 )
 target_link_libraries(GravityDefied PRIVATE
     -Wl,--start-group
-    SDL2_image::SDL2_image-static
-    PNG::PNG
-    SDL2_ttf::SDL2_ttf-static
-    Freetype::Freetype
-    SDL2::SDL2
+    PkgConfig::SDL2_IMAGE
+    PkgConfig::SDL2_TTF
+    PkgConfig::SDL2
     GravityDefiedAssets
-    z
-    bz2
     nx
     -Wl,--end-group
 )
