@@ -89,7 +89,7 @@ The program code in this repository, including the Nintendo Switch adaptation, i
 
 **Gravity Defied** is an original game by Codebrew Software. Original game assets—such as graphics, fonts, level data, logos and other game-specific materials—remain the property of their respective rights holders. They are not relicensed by this repository's GPL-2.0 code license. Project attribution and this notice do not grant permission to redistribute those materials.
 
-The current build uses selected original game resources from the upstream `assets/` directory. The code license should not be interpreted as a separate license for those resources. See [UPSTREAM.md](UPSTREAM.md) for details about the source baseline and third-party materials.
+The current build uses selected original game resources from the upstream `assets/` directory. The code license should not be interpreted as a separate license for those resources. See [UPSTREAM.md](UPSTREAM.md) for details about the source baseline and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the asset inventory and third-party license notices.
 
 This is an independent, unofficial homebrew project. It is not affiliated with, endorsed by, or sponsored by Codebrew Software.
 
