@@ -32,6 +32,7 @@
 - [x] Add GPL-2.0 license text and upstream attribution.
 - [x] Document that original game resources are not covered by the source-code GPL license.
 - [x] Inventory all 12 upstream assets embedded by the Switch build.
+- [x] Inventory additional Vita-only screenshots, icons and media present in the upstream submodule but not embedded in the NRO.
 - [x] Identify the bundled Open Sans font metadata as Apache-2.0 and add its license text and third-party notice.
 - [ ] Establish redistribution rights for the 11 original Gravity Defied game graphics/data files.
 - [ ] Decide on an authorized public distribution model for game data.
