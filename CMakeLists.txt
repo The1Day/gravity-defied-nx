@@ -90,12 +90,23 @@ target_link_libraries(GravityDefied PRIVATE
 )
 
 find_program(ELF2NRO elf2nro HINTS "${DEVKITPRO}/tools/bin" REQUIRED)
+find_program(NACPTOOL nacptool HINTS "${DEVKITPRO}/tools/bin" REQUIRED)
+
+# Sphaira's forwarder loader expects an NRO ASET section containing both
+# the application icon and control.nacp metadata.
 set(NRO_FILE "${CMAKE_BINARY_DIR}/gravity-defied-nx.nro")
+set(NACP_FILE "${CMAKE_BINARY_DIR}/gravity-defied-nx.nacp")
+set(NRO_ICON "${DEVKITPRO}/libnx/default_icon.jpg")
+if(NOT EXISTS "${NRO_ICON}")
+    message(FATAL_ERROR "Default NRO icon not found: ${NRO_ICON}")
+endif()
+
 add_custom_command(
-    OUTPUT "${NRO_FILE}"
-    COMMAND "${ELF2NRO}" "$<TARGET_FILE:GravityDefied>" "${NRO_FILE}"
+    OUTPUT "${NRO_FILE}" "${NACP_FILE}"
+    COMMAND "${NACPTOOL}" --create "Gravity Defied NX" "The1Day" "0.1.0" "${NACP_FILE}"
+    COMMAND "${ELF2NRO}" "$<TARGET_FILE:GravityDefied>" "${NRO_FILE}" "--icon=${NRO_ICON}" "--nacp=${NACP_FILE}"
     DEPENDS GravityDefied
-    COMMENT "Packaging gravity-defied-nx.nro"
+    COMMENT "Packaging Sphaira-compatible gravity-defied-nx.nro (ASET icon + NACP)"
     VERBATIM
 )
 add_custom_target(nro ALL DEPENDS "${NRO_FILE}")
