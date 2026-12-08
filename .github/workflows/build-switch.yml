@@ -12,18 +12,22 @@ permissions:
 jobs:
   build-switch:
     runs-on: ubuntu-latest
+    # devkitPro's image includes the Switch toolchain and portlibs.
+    # Avoid package-manager updates here: pkg.devkitpro.org may reject CI requests.
     container:
       image: devkitpro/devkita64:latest
     steps:
-      - name: Install Switch libraries
-        run: |
-          dkp-pacman -Sy --noconfirm
-          dkp-pacman -S --noconfirm --needed cmake ninja switch-dev switch-sdl2 switch-sdl2_image switch-sdl2_ttf
-
       - name: Checkout source and upstream submodule
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Verify Switch toolchain and SDL2 portlibs
+        run: |
+          command -v aarch64-none-elf-cmake
+          command -v elf2nro
+          aarch64-none-elf-g++ --version
+          pkg-config --modversion sdl2 SDL2_image SDL2_ttf
 
       - name: Apply Switch platform patch
         run: git -C upstream apply ../patches/0001-switch-save-path.patch
