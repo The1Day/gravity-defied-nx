@@ -77,7 +77,6 @@ target_include_directories(GravityDefied PRIVATE
     "${DEVKITPRO}/portlibs/switch/include"
 )
 target_link_options(GravityDefied PRIVATE
-    "-specs=${DEVKITPRO}/libnx/switch.specs"
     "-Wl,--gc-sections"
 )
 target_link_libraries(GravityDefied PRIVATE
