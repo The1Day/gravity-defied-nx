@@ -96,7 +96,7 @@ find_program(NACPTOOL nacptool HINTS "${DEVKITPRO}/tools/bin" REQUIRED)
 # the application icon and control.nacp metadata.
 set(NRO_FILE "${CMAKE_BINARY_DIR}/gravity-defied-nx.nro")
 set(NACP_FILE "${CMAKE_BINARY_DIR}/gravity-defied-nx.nacp")
-set(NRO_ICON "${DEVKITPRO}/libnx/default_icon.jpg")
+set(NRO_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.jpg")
 if(NOT EXISTS "${NRO_ICON}")
     message(FATAL_ERROR "Default NRO icon not found: ${NRO_ICON}")
 endif()
