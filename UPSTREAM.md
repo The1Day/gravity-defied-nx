@@ -20,7 +20,7 @@ This Nintendo Switch port is an independent adaptation. It is not the original V
 
 ## Original game materials and asset rights
 
-The upstream repository contains game-specific resources associated with Gravity Defied, including graphics, fonts, level data and other materials. The current Switch build embeds selected files from the upstream `assets/` directory into the NRO.
+The upstream repository contains game-specific resources associated with Gravity Defied, including graphics, fonts, level data and other materials. The current Switch build embeds all 12 files from the upstream `assets/` directory into the NRO. The inventory, file sizes, visual classifications and embedded font-license metadata are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The GPL-2.0 licensing of the program code does **not** relicense these original game materials or grant a separate right to redistribute them. Their copyright and other applicable rights remain with their respective rights holders. This repository's attribution and disclaimer identify their origin; they do not claim ownership or grant additional permissions.
 
