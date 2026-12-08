@@ -1,41 +1,41 @@
-# Porting plan
+# Porting and release plan
 
 ## Baseline
 
 - [x] Pin the PlayStation Vita adaptation as a Git submodule at `upstream/`.
 - [x] Preserve upstream attribution and GPL-2.0 notices.
-- [x] Add an initial Switch CMake target and NRO packaging target.
+- [x] Add a Nintendo Switch CMake target and NRO packaging target.
 - [x] Add a GitHub Actions workflow for a Switch build.
-- [x] Add a patch that redirects save/mod data to `sdmc:/switch/gravity-defied-nx`.
+- [x] Redirect save/mod data to `sdmc:/switch/gravity-defied-nx`.
 
 ## Milestone 1 — Switch build
 
 - [x] Add a Switch-specific build configuration using devkitPro/devkitA64 and libnx.
-- [x] Link SDL2, SDL2_image and SDL2_ttf through devkitPro pkg-config metadata (static portlibs).
-- [x] Add NRO packaging with `elf2nro`.
-- [ ] Confirm a successful clean CI build and resolve compiler/linker errors.
-- [ ] Test the NRO on emulator and real hardware.
+- [x] Link SDL2, SDL2_image and SDL2_ttf through devkitPro pkg-config metadata.
+- [x] Package NRO with `elf2nro`, NACP metadata and `patches/icon.jpg`.
+- [x] Verify a successful GitHub Actions build and artifact upload (Run #27).
+- [x] Confirm that the generated NRO launches through Sphaira Forwarder.
 
-## Milestone 2 — Platform adaptation
+## Milestone 2 — Platform adaptation and runtime
 
-- [ ] Replace Vita joystick button IDs with SDL joystick mappings for Joy-Con and Pro Controller.
-- [ ] Handle controller connection/disconnection and analog stick deadzones.
-- [ ] Map + to pause/back and define gameplay/menu-specific button behavior.
-- [x] Replace Vita save paths with a Switch SD-card data directory (patch applied in CI).
-- [ ] Verify directory creation and persistence on Switch.
+- [x] Add Switch-specific controller event handling to the platform patch.
+- [ ] Complete Joy-Con / Pro Controller validation on hardware.
+- [ ] Verify controller connection/disconnection and analog stick behavior.
+- [x] Replace Vita save paths with a Switch SD-card data directory.
+- [ ] Verify directory creation and save persistence on console.
 
-## Milestone 3 — Runtime resources
+## Milestone 3 — Licensing and resources
 
-- [ ] Audit provenance and licenses of every image, font, and track data file.
-- [ ] Decide how read-only resources are packaged (ROMFS or embedded resources).
-- [ ] Do not publish an NRO containing proprietary original game data without permission.
+- [x] Add GPL-2.0 license text and upstream attribution.
+- [x] Document that proprietary game resources are not covered by the source-code GPL license.
+- [ ] Audit provenance and redistribution permissions for every bundled game resource.
+- [ ] Decide on an authorized public distribution model for game data.
+- [ ] Ensure the public NRO contains only material that may lawfully be redistributed, or implement user-supplied game data.
 
-## Milestone 4 — CI and release
+## Milestone 4 — Public release
 
-- [x] Add a GitHub Actions workflow that configures and builds the NRO.
-- [ ] Verify artifact upload after a successful build.
-- [ ] Test on console before creating a release.
-
-## Current limitations
-
-The CMake and workflow setup is an initial implementation and has not yet been confirmed by a successful CI build. Controller input still requires Switch-specific implementation. The Vita submodule contains bundled game resources; the current build embeds them, so do not redistribute resulting binaries until the resource provenance and permissions have been reviewed.
+- [x] Verify the CI NRO artifact.
+- [ ] Update repository visibility after the source tree and licensing notices are ready.
+- [ ] Verify that the public source checkout builds from a clean clone.
+- [ ] Prepare release notes and installation instructions.
+- [ ] Publish a binary only after the resource-distribution issue is resolved.
