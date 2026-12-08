@@ -79,12 +79,6 @@ For Sphaira Forwarder, use the NRO built with its embedded NACP metadata and ico
 - [ ] Complete Joy-Con / Pro Controller validation on hardware.
 - [ ] Verify save persistence and all runtime features across supported consoles/firmware.
 
-## Game data and redistribution
-
-The upstream repository contains game-specific graphics, fonts, level data and other resources. The current build embeds resources from that upstream source tree into the NRO. The GPL license for the source code does **not** grant rights to third-party game assets, trademarks or artwork.
-
-Do not assume that the source-code license authorizes redistribution of those materials. Public binary distribution must be limited to content that the project has permission to redistribute, or be changed to require users to provide their own legally obtained game data.
-
 ## Attribution and disclaimer
 
 This is an independent, unofficial homebrew project. It is not affiliated with, endorsed by, or sponsored by Codebrew Software. **Gravity Defied**, its name, logo, trademarks and original game materials remain the property of their respective rights holders.
