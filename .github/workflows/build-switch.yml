@@ -25,6 +25,9 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Switch platform patch
+        run: git -C upstream apply ../patches/0001-switch-save-path.patch
+
       - name: Configure
         run: |
           aarch64-none-elf-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
