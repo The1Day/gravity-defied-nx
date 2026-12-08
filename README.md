@@ -79,9 +79,19 @@ For Sphaira Forwarder, use the NRO built with its embedded NACP metadata and ico
 - [ ] Complete Joy-Con / Pro Controller validation on hardware.
 - [ ] Verify save persistence and all runtime features across supported consoles/firmware.
 
-## Attribution and disclaimer
+## License and third-party materials
 
-This is an independent, unofficial homebrew project. It is not affiliated with, endorsed by, or sponsored by Codebrew Software. **Gravity Defied**, its name, logo, trademarks and original game materials remain the property of their respective rights holders.
+### Program code
+
+The program code in this repository, including the Nintendo Switch adaptation, is distributed under the **GNU General Public License, version 2 (GPL-2.0)**, following the upstream licensing model. See [LICENSE.md](LICENSE.md) for the complete license text. Upstream copyright and license notices must be preserved; Switch modifications carry dated change notices.
+
+### Original game assets
+
+**Gravity Defied** is an original game by Codebrew Software. Original game assets—such as graphics, fonts, level data, logos and other game-specific materials—remain the property of their respective rights holders. They are not relicensed by this repository's GPL-2.0 code license. Project attribution and this notice do not grant permission to redistribute those materials.
+
+The current build uses selected original game resources from the upstream `assets/` directory. The code license should not be interpreted as a separate license for those resources. See [UPSTREAM.md](UPSTREAM.md) for details about the source baseline and third-party materials.
+
+This is an independent, unofficial homebrew project. It is not affiliated with, endorsed by, or sponsored by Codebrew Software.
 
 ## Authors and credits
 
