@@ -56,6 +56,23 @@ Accordingly:
 
 The rights status of each original game asset remains to be independently established. A binary release containing these materials requires an appropriate rights basis; otherwise, the project must move to a model in which users supply their own game data.
 
+## Other binary/media files in the upstream submodule
+
+The pinned Vita submodule also contains the following non-code files outside `assets/`. They are fetched when the submodule is initialized recursively, but the current Switch `CMakeLists.txt` does not package them into the NRO.
+
+| File | Size (bytes) | Observed content / role |
+|---|---:|---|
+| `sce_sys/icon0.png` | 5,009 | Gravity Defied Vita application icon |
+| `sce_sys/livearea/contents/bg.png` | 133,029 | Gravity Defied promotional / LiveArea background artwork |
+| `sce_sys/livearea/contents/startup.png` | 3,553 | Vita LiveArea startup graphic |
+| `screens/2026-10-21-132402.png` | 19,977 | In-game screenshot |
+| `screens/2026-10-21-132410.png` | 22,065 | In-game screenshot |
+| `screens/bg.png` | 133,029 | Copy of the LiveArea background artwork |
+| `screens/demo1.gif` | 5,124,786 | Gameplay demonstration capture |
+| `winres/icon.ico` | 53,885 | Windows application icon resource |
+
+These files are not part of the current NRO asset bundle, but they remain present in the external upstream submodule checkout. The pinned upstream snapshot does not provide a separate license statement for this media set. Treat the screenshots, promotional artwork and platform icons as third-party materials; do not assume the GPL-2.0 code license covers them.
+
 ## Project-provided icon
 
 `patches/icon.jpg` is a project-provided Nintendo Switch application icon. It is not one of the upstream game assets listed above and does not grant rights to original Gravity Defied artwork.
