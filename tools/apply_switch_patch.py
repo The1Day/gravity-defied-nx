@@ -10,7 +10,7 @@ def add_change_notice(path, changes):
         f"// Changes: {changes}\n"
         "// Original upstream copyright and license notices are retained below.\n\n"
     ).encode()
-    marker = b"// Gravity Defied NX — Nintendo Switch port modifications."
+    marker = "// Gravity Defied NX — Nintendo Switch port modifications.".encode("utf-8")
     if marker not in data:
         file.write_bytes(notice + data)
 
