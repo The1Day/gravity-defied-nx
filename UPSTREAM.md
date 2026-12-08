@@ -10,6 +10,8 @@ The source baseline is [LokiDSx/Gravity-Defied-Vita](https://github.com/LokiDSx/
 
 The Vita project is based on [rgimad/gravity_defied_cpp](https://github.com/rgimad/gravity_defied_cpp).
 
+The upstream README credits the C++ / SDL2 implementation to [rgimad](https://github.com/rgimad), [AntonEvmenenko](https://github.com/AntonEvmenenko) and [Max Logaev](https://github.com/mxlgv), and the Vita adaptation to [Loki D.S.](https://github.com/LokiDSx). The original game credits list Tors Björn Henrik Johansson, Set Elis Norman and Per David Jacobsson.
+
 The upstream source code is licensed under **GNU General Public License, version 2 (GPL-2.0)**. A copy is provided in [LICENSE.md](LICENSE.md). Preserve upstream copyright and license notices. Modified upstream files must carry prominent notices describing the changes and their dates, as required by GPL-2.0 section 2(a).
 
 This Nintendo Switch port is an independent adaptation. It is not the original Vita project and is not affiliated with Codebrew Software.
