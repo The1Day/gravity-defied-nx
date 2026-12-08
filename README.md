@@ -89,5 +89,18 @@ Do not assume that the source-code license authorizes redistribution of those ma
 
 This is an independent, unofficial homebrew project. It is not affiliated with, endorsed by, or sponsored by Codebrew Software. **Gravity Defied**, its name, logo, trademarks and original game materials remain the property of their respective rights holders.
 
+## Authors and credits
+
+### C++ / SDL2 implementation
+- [rgimad](https://github.com/rgimad) — original idea and coding.
+- [AntonEvmenenko](https://github.com/AntonEvmenenko) — coding.
+- [Max Logaev](https://github.com/mxlgv) — coding.
+
+### PlayStation Vita adaptation
+- [Loki D.S.](https://github.com/LokiDSx) — Vita port.
+
+### Original Gravity Defied
+The original game was developed by Codebrew Software. The original game credits include Tors Björn Henrik Johansson, Set Elis Norman and Per David Jacobsson.
+
 See [UPSTREAM.md](UPSTREAM.md) for source attribution and [LICENSE.md](LICENSE.md) for the license applying to the GPL-licensed code.
 
