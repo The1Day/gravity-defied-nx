@@ -30,8 +30,10 @@
 ## Milestone 3 — Licensing and resources
 
 - [x] Add GPL-2.0 license text and upstream attribution.
-- [x] Document that proprietary game resources are not covered by the source-code GPL license.
-- [ ] Audit provenance and redistribution permissions for every bundled game resource.
+- [x] Document that original game resources are not covered by the source-code GPL license.
+- [x] Inventory all 12 upstream assets embedded by the Switch build.
+- [x] Identify the bundled Open Sans font metadata as Apache-2.0 and add its license text and third-party notice.
+- [ ] Establish redistribution rights for the 11 original Gravity Defied game graphics/data files.
 - [ ] Decide on an authorized public distribution model for game data.
 - [ ] Ensure the public NRO contains only material that may lawfully be redistributed, or implement user-supplied game data.
 
