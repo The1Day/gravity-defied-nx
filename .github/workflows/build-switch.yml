@@ -24,6 +24,7 @@ jobs:
 
       - name: Verify Switch toolchain and SDL2 portlibs
         run: |
+          . /opt/devkitpro/switchvars.sh
           command -v aarch64-none-elf-cmake
           command -v elf2nro
           aarch64-none-elf-g++ --version
@@ -34,6 +35,7 @@ jobs:
 
       - name: Configure
         run: |
+          . /opt/devkitpro/switchvars.sh
           aarch64-none-elf-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build NRO
