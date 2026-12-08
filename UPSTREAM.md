@@ -12,17 +12,21 @@ The Vita project is based on [rgimad/gravity_defied_cpp](https://github.com/rgim
 
 The upstream README credits the C++ / SDL2 implementation to [rgimad](https://github.com/rgimad), [AntonEvmenenko](https://github.com/AntonEvmenenko) and [Max Logaev](https://github.com/mxlgv), and the Vita adaptation to [Loki D.S.](https://github.com/LokiDSx). The original game credits list Tors Björn Henrik Johansson, Set Elis Norman and Per David Jacobsson.
 
-The upstream source code is licensed under **GNU General Public License, version 2 (GPL-2.0)**. A copy is provided in [LICENSE.md](LICENSE.md). Preserve upstream copyright and license notices. Modified upstream files must carry prominent notices describing the changes and their dates, as required by GPL-2.0 section 2(a).
+The upstream program code is licensed under the **GNU General Public License, version 2 (GPL-2.0)**. This Switch project follows that licensing model for the program code and its platform-specific modifications. A copy of the license is provided in [LICENSE.md](LICENSE.md).
+
+Preserve all upstream copyright and license notices. Modified upstream files must carry prominent notices describing the changes and their dates, as required by GPL-2.0 section 2(a). The canonical Switch modification script, `tools/apply_switch_patch.py`, adds these notices.
 
 This Nintendo Switch port is an independent adaptation. It is not the original Vita project and is not affiliated with Codebrew Software.
 
-## Original game materials
+## Original game materials and asset rights
 
-The upstream repository includes game-specific resources, including graphics, fonts, level data and other materials associated with Gravity Defied. These materials are not automatically covered by the GPL license for the source code.
+The upstream repository contains game-specific resources associated with Gravity Defied, including graphics, fonts, level data and other materials. The current Switch build embeds selected files from the upstream `assets/` directory into the NRO.
 
-The GPL license of the source code does not grant permission to redistribute third-party game assets, trademarks, logos or other proprietary materials. Their rights remain with their respective owners. The presence of such files in a public upstream repository or in a prior Vita release must not be treated as proof of a separate redistribution license or authorization.
+The GPL-2.0 licensing of the program code does **not** relicense these original game materials or grant a separate right to redistribute them. Their copyright and other applicable rights remain with their respective rights holders. This repository's attribution and disclaimer identify their origin; they do not claim ownership or grant additional permissions.
 
-The current Switch build embeds selected files from the upstream `assets/` directory into the NRO. Before publicly distributing a binary containing those resources, obtain the necessary permission or change the build/distribution model so users provide their own legally obtained game data.
+The fact that assets are present in an upstream repository, or were included in a previous Vita project or release, must not by itself be treated as proof that they are available for unrestricted redistribution. The code license and the rights status of bundled game data are separate matters.
+
+Accordingly, this repository documents the code under GPL-2.0 while identifying original game assets as third-party materials. A binary distribution that includes those assets may require a separate rights basis; otherwise, the build/distribution model should be changed so users supply their own game data.
 
 ## Project-specific files
 
