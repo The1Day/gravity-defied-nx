@@ -4,6 +4,7 @@
 
 - [x] Pin the PlayStation Vita adaptation as a Git submodule at `upstream/`.
 - [x] Preserve upstream attribution and GPL-2.0 notices.
+- [x] Centralize Switch source modifications in one script and add dated change notices to modified upstream files.
 - [x] Add a Nintendo Switch CMake target and NRO packaging target.
 - [x] Add a GitHub Actions workflow for a Switch build.
 - [x] Redirect save/mod data to `sdmc:/switch/gravity-defied-nx`.
@@ -18,7 +19,9 @@
 
 ## Milestone 2 — Platform adaptation and runtime
 
-- [x] Add Switch-specific controller event handling to the platform patch.
+- [x] Add Switch-specific controller event handling through the canonical `tools/apply_switch_patch.py` script.
+- [x] Add GPL-2.0 §2(a) dated change notices to modified upstream files.
+- [x] Remove the obsolete partial patch file to avoid conflicting sources of truth.
 - [ ] Complete Joy-Con / Pro Controller validation on hardware.
 - [ ] Verify controller connection/disconnection and analog stick behavior.
 - [x] Replace Vita save paths with a Switch SD-card data directory.

@@ -51,7 +51,7 @@ The resulting NRO is:
 build/gravity-defied-nx.nro
 ```
 
-The platform patch is applied to the checked-out `upstream/` submodule. If you need to re-run the patch script, reset the submodule first:
+The Switch adaptation is maintained in `tools/apply_switch_patch.py`, which is the single source of truth for platform changes. It also adds dated change notices to every modified upstream source file, while retaining the original upstream notices. Do not use a separate patch file. If you need to re-run the script, reset the submodule first:
 
 ```sh
 git -C upstream reset --hard

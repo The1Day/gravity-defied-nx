@@ -1,5 +1,19 @@
 from pathlib import Path
 
+
+def add_change_notice(path, changes):
+    file = Path("upstream") / path
+    data = file.read_bytes()
+    notice = (
+        "// Gravity Defied NX — Nintendo Switch port modifications.\n"
+        "// Modified by The1Day on 2026-12-08.\n"
+        f"// Changes: {changes}\n"
+        "// Original upstream copyright and license notices are retained below.\n\n"
+    ).encode()
+    marker = b"// Gravity Defied NX — Nintendo Switch port modifications."
+    if marker not in data:
+        file.write_bytes(notice + data)
+
 def replace_once(path, old, new):
     file = Path("upstream") / path
     data = file.read_bytes()
@@ -243,4 +257,22 @@ replace_once("src/lcdui/CanvasImpl.h",
     SDL_Joystick* joystick = nullptr;
 #endif""")
 
-print("Switch platform paths and Joy-Con input patch applied.")
+# GPL-2.0 section 2(a): identify each modified upstream file and date the changes.
+add_change_notice(
+    "src/ModsManager.cpp",
+    "use the Switch SD-card data directory and exclude POSIX-only headers on Switch",
+)
+add_change_notice(
+    "src/rms/RecordStore.cpp",
+    "use the Switch SD-card save directory and exclude POSIX-only headers on Switch",
+)
+add_change_notice(
+    "src/lcdui/CanvasImpl.cpp",
+    "initialize SDL joystick input and map Switch controller events",
+)
+add_change_notice(
+    "src/lcdui/CanvasImpl.h",
+    "declare Switch controller input handlers and joystick state",
+)
+
+print("Switch platform changes and GPL change notices applied.")

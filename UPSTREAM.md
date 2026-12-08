@@ -26,6 +26,6 @@ The current Switch build embeds selected files from the upstream `assets/` direc
 
 ## Project-specific files
 
-Switch-specific build scripts, platform patches and documentation are maintained in this repository. Their licensing follows the GPL-2.0 terms for the derivative program, except for separately identified materials with their own license or rights notice.
+Switch-specific changes to upstream source files are applied by `tools/apply_switch_patch.py`, the canonical and only platform-patching mechanism. The script adds a dated, prominent change notice to each modified upstream file, while preserving its original copyright and license notices. Do not maintain a parallel partial patch file. Switch-specific build scripts and documentation are maintained in this repository. Their licensing follows the GPL-2.0 terms for the derivative program, except for separately identified materials with their own license or rights notice.
 
 The repository icon at `patches/icon.jpg` is a project-provided asset; it does not grant rights to any original Gravity Defied artwork used elsewhere.
