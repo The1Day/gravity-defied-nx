@@ -47,14 +47,14 @@ The following 11 files are included in the upstream asset directory and embedded
 
 The upstream README identifies Codebrew Software as the original game's developer and states that rights to the original game, its name, logotype and brand belong to Codebrew Software. The pinned upstream snapshot contains no separate asset license or permission notice for these 11 files.
 
-Accordingly:
+Project distribution approach:
 
-- These game materials are **not relicensed under GPL-2.0** by this project.
-- This repository does not claim ownership of them or claim that Codebrew Software authorized this port or redistribution.
-- The presence of these files in the upstream repository or in an earlier Vita project is not, by itself, evidence of permission for redistribution.
-- The current NRO embeds these files. Do not treat the successful CI build as confirmation that a public binary containing them is authorized for distribution.
+- The project includes and distributes these original game materials as supplied in the pinned upstream snapshot, together with the port.
+- Source attribution and this inventory are kept with the project; preserve the original files and their embedded notices when redistributing them.
+- These game materials are **not relicensed under GPL-2.0** by this project. The GPL-2.0 license in this repository applies to the program code, not automatically to the original game assets.
+- This project does not claim ownership of the assets, claim that Codebrew Software endorsed the port, or represent this notice as a separate license or authorization from the rights holders.
 
-The rights status of each original game asset remains to be independently established. A binary release containing these materials requires an appropriate rights basis; otherwise, the project must move to a model in which users supply their own game data.
+The pinned upstream snapshot does not establish a separate redistribution license for the 11 original game assets. The decision to include them with this project is documented for transparency; attribution and notices do not themselves create permission or transfer copyright.
 
 ## Other binary/media files in the upstream submodule
 
