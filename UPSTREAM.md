@@ -22,11 +22,11 @@ This Nintendo Switch port is an independent adaptation. It is not the original V
 
 The upstream repository contains game-specific resources associated with Gravity Defied, including graphics, fonts, level data and other materials. The current Switch build embeds all 12 files from the upstream `assets/` directory into the NRO. The inventory, file sizes, visual classifications and embedded font-license metadata are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The GPL-2.0 licensing of the program code does **not** relicense these original game materials or grant a separate right to redistribute them. Their copyright and other applicable rights remain with their respective rights holders. This repository's attribution and disclaimer identify their origin; they do not claim ownership or grant additional permissions.
+The GPL-2.0 licensing of the program code does **not** relicense these original game materials. Their copyright and other applicable rights remain with their respective rights holders.
 
-The fact that assets are present in an upstream repository, or were included in a previous Vita project or release, must not by itself be treated as proof that they are available for unrestricted redistribution. The code license and the rights status of bundled game data are separate matters.
+The project follows the asset-inclusion approach of the pinned upstream Vita project: the original game data used by the port is included with the project and its binaries, while its provenance and third-party status are identified in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Preserve all original asset files and any notices they contain. This is a description of the project's distribution approach, not a claim of ownership, endorsement by Codebrew Software, or a separate license grant from the rights holders.
 
-Accordingly, this repository documents the code under GPL-2.0 while identifying original game assets as third-party materials. A binary distribution that includes those assets may require a separate rights basis; otherwise, the build/distribution model should be changed so users supply their own game data.
+Program code remains under GPL-2.0; original game assets remain third-party materials and are not relicensed under GPL-2.0 by this repository.
 
 ## Project-specific files
 
