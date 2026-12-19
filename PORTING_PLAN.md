@@ -22,8 +22,8 @@
 - [x] Add Switch-specific controller event handling through the canonical `tools/apply_switch_patch.py` script.
 - [x] Add GPL-2.0 §2(a) dated change notices to modified upstream files.
 - [x] Remove the obsolete partial patch file to avoid conflicting sources of truth.
-- [ ] Complete Joy-Con / Pro Controller validation on hardware.
-- [ ] Verify controller connection/disconnection and analog stick behavior.
+- [x] Verify controller input on Nintendo Switch hardware.
+- [ ] Test additional Joy-Con / Pro Controller combinations, connection/disconnection and analog stick edge cases.
 - [x] Replace Vita save paths with a Switch SD-card data directory.
 - [ ] Verify directory creation and save persistence on console.
 
@@ -34,9 +34,9 @@
 - [x] Inventory all 12 upstream assets embedded by the Switch build.
 - [x] Inventory additional Vita-only screenshots, icons and media present in the upstream submodule but not embedded in the NRO.
 - [x] Identify the bundled Open Sans font metadata as Apache-2.0 and add its license text and third-party notice.
-- [ ] Establish redistribution rights for the 11 original Gravity Defied game graphics/data files.
-- [ ] Decide on an authorized public distribution model for game data.
-- [ ] Ensure the public NRO contains only material that may lawfully be redistributed, or implement user-supplied game data.
+- [x] Document the project decision to include original game data from the pinned upstream project with provenance and third-party notices.
+- [x] Keep original game assets explicitly separate from the GPL-2.0 program-code license.
+- [ ] Obtain or independently verify a separate redistribution authorization for original game assets; attribution alone does not establish it.
 
 ## Milestone 4 — Public release
 
