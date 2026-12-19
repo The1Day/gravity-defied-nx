@@ -2,7 +2,7 @@
 
 Unofficial Nintendo Switch homebrew port of **Gravity Defied**, based on the C++/SDL2 implementation and the PlayStation Vita adaptation.
 
-> **Status:** the Switch NRO build is working in GitHub Actions. The generated NRO has been confirmed to launch through Sphaira Forwarder. Controller behavior and broader hardware compatibility should be tested on the target console before describing them as fully supported.
+> **Status:** the Switch NRO builds successfully in GitHub Actions. The game has been launched and tested on Nintendo Switch hardware; gameplay works and controller input has been verified. Broader hardware / firmware compatibility and save persistence may still need additional testing.
 
 ## Upstream projects
 
@@ -75,9 +75,9 @@ For Sphaira Forwarder, use the NRO built with its embedded NACP metadata and ico
 - [x] Nintendo Switch cross-build with devkitA64.
 - [x] NRO packaging with NACP metadata and the repository icon at `patches/icon.jpg`.
 - [x] GitHub Actions build and artifact upload.
-- [x] Launch confirmed through Sphaira Forwarder.
-- [ ] Complete Joy-Con / Pro Controller validation on hardware.
-- [ ] Verify save persistence and all runtime features across supported consoles/firmware.
+- [x] Launch and gameplay verified on Nintendo Switch hardware.
+- [x] Controller input tested on hardware.
+- [ ] Verify save persistence and test additional controller / firmware combinations.
 
 ## License and third-party materials
 
@@ -89,7 +89,7 @@ The program code in this repository, including the Nintendo Switch adaptation, i
 
 **Gravity Defied** is an original game by Codebrew Software. Original game assets—such as graphics, fonts, level data, logos and other game-specific materials—remain the property of their respective rights holders. They are not relicensed by this repository's GPL-2.0 code license. Project attribution and this notice do not grant permission to redistribute those materials.
 
-The current build uses selected original game resources from the upstream `assets/` directory. The code license should not be interpreted as a separate license for those resources. See [UPSTREAM.md](UPSTREAM.md) for details about the source baseline and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the asset inventory and third-party license notices.
+The current build includes the original game resources from the pinned upstream `assets/` directory, and the project distributes them alongside the port with source attribution and third-party notices. These assets remain separate from the GPL-2.0 program-code license and are not relicensed by this repository. Their rights remain with their respective holders; inclusion and attribution do not imply ownership, endorsement, or a separate grant of rights. See [UPSTREAM.md](UPSTREAM.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance, inventory and notices.
 
 This is an independent, unofficial homebrew project. It is not affiliated with, endorsed by, or sponsored by Codebrew Software.
 
